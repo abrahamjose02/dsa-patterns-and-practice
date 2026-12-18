@@ -25,3 +25,33 @@ function LongestPalindromeSubString(s){
 s = "babad"
 
 console.log(LongestPalindromeSubString(s))
+
+
+//
+
+
+
+function expandAroundCenter(s,left,right){
+    let length = 0
+    while(left>=0 && right < s.length && s[left] === s[right]){
+        length = right - left + 1
+        left--
+        right++
+    }
+    return length
+}
+var longestPalindrome = function(s) {
+    let n = s.length
+    let maxLength = 0
+    let start = 0
+    for(let i=0;i<n;i++){
+        let length1 = expandAroundCenter(s,i,i)
+        let length2 = expandAroundCenter(s,i,i+1)
+        let length = Math.max(length1,length2)
+        if(length > maxLength){
+            maxLength = length
+            start = i - Math.floor((length - 1)/2)
+        }
+    }
+    return s.substring(start,start+maxLength)
+};
