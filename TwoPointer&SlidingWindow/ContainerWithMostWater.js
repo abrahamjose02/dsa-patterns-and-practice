@@ -18,3 +18,10 @@ function ContainerWithMostWater(height){
     }
     return maxArea
 }
+
+//Notes : 
+
+
+// - Time complexity: O(n) — Every iteration moves exactly one pointer inward. 
+// The initial distance is n-1, so there are exactly n-1 iterations.
+// - Space complexity: O(1) — You use only a fixed number of variables, regardless of the input size.
